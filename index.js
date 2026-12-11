@@ -267,11 +267,15 @@ app.get("/users",(req,res)=>{
     .catch((err)=>console.log(err))
 })
 
-
+app.get("/", (req, res) => {
+    res.send("Nutrify Backend is Running Successfully!");
+});
 
 mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log("Connected to Database"))
 .catch((err) => console.log(err));
+
+
 
 app.listen(process.env.port, () => {
     console.log("Server is running");

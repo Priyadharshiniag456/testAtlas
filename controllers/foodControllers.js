@@ -31,17 +31,21 @@ const Search = async(req,res)=>{
    }
 }
 
-   let AddNewFood = async(req,res)=>{
+  let AddNewFood = async(req,res)=>{
    let userData = req.body;
+
    try{
     let data = await foodModel.create(userData);
-    res.status(201).send({"message":"Food Item Added Successfully", "food": data})
+
+    res.status(201).send({
+        "message":"Food Item Added Successfully"
+    });
    }
    catch(err){
-     if(err.name === "ValidationError"){
-       return res.status(400).send({"message": err.message})
-     }
-     res.status(500).send({"message":"Server Failed To Load"})
+     console.log(err);
+     res.status(500).send({
+        "message":"Server Failed To Load"
+     });
    }
 }
 
