@@ -3,7 +3,7 @@ const mongoose = require('mongoose')
 require('dotenv').config();
 
 let app = express()
-
+app.use(express.json())
 
 let userSchema = mongoose.Schema({
     name:{
@@ -25,21 +25,6 @@ let userSchema = mongoose.Schema({
         type:String,
         required:[true,"Password is Mandatory"],
         min:[8,"Password Must Contain Atleast 8 Characters"]
-    },
-    height:{
-        type:Number,
-        required:[true,"Please Give Your Height in Cm"],
-    
-    },
-    weight:{
-        type:Number,
-        required:[true,"Weight Field is mandatory"]
-    },
-    role:{//also add in project
-        type:String,
-        required:[true,"Role Field is mandatory"],
-        enum:["user","admin"]
-
     }
 
 },{timestamps:true})
