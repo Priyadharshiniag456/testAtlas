@@ -1,0 +1,35 @@
+1. Decide No Of Roles
+
+User ---->
+
+2. Decide the routes for each User
+
+   /Register
+   /Login
+   /Track ---> to track all food items eaten
+   /track/:dare -----> Show me the food i have eaten on specifi date
+   /foods ----> to show all foof items in db
+   /food/:name ---> sEARCH FOR A SPECIFIC FOOD items
+   /addfood----> add the foo data in my eatenfood db
+   
+3. Deciding the methods for each routes
+
+   /Register ----Post -----Store the user data
+   /Login ----Post-----Validate a user
+   /addfood----post----to add foo items i have eaten
+   /Track ----get-----Show me all the food that the user have eaten till the date
+   /track/:date----get----- i get data of eaten food on a mentiones date
+   /food----> get-------see all food items available in database
+   /foos/:name-----get------ get a specidfic food items.
+
+
+4. Deciding Security
+ 1.For register and login routes, we will use jmt authentication
+ 2. For all other roues, we will use the jwt token to validate the user
+
+
+5. Deciding database collections
+ 
+  1.User Collection----> to store the user data
+  2.EatenFood Collection---> to store the food
+  3.Foods Collection----> to store all the food

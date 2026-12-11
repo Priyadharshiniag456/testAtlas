@@ -1,0 +1,23 @@
+.dash-shell {
+  min-height: 100vh;
+  display: flex;
+}
+
+.dash-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-width: 0;
+  padding: 32px 36px 56px;
+}
+
+.dash-content {
+  max-width: 1220px;
+  margin-inline: auto;
+}
+
+@media (max-width: 1024px) {
+  .dash-main {
+    margin-left: 0;
+    padding: 24px 20px 44px;
+  }
+}
