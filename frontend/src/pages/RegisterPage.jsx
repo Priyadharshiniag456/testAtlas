@@ -6,7 +6,7 @@ import { extractErrorMessage, registerUser } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import './AuthPages.css';
-import API from '../api/axiosConfig';
+
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -27,7 +27,6 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  API.post("/api/users/register", userData);
   const validate = () => {
     const next = {};
     if (!form.name.trim() || form.name.trim().length < 3) {
