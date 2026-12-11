@@ -226,13 +226,10 @@ app.post("/addfood",middleware,AuthMiddleware,async(req,res)=>{
 
 
 // //////////Connecting to database/////////////////
-=======
-const express = require('express')
-const mongoose = require('mongoose')
-require('dotenv').config();
 
-let app = express()
-app.use(express.json())
+const express = require('express')
+
+require('dotenv').config();
 
 let userSchema = mongoose.Schema({
     name:{
@@ -273,20 +270,11 @@ app.get("/users",(req,res)=>{
 })
 
 
->>>>>>> 558cbdebd3822dab92306981a3a40dffaeaaf87d
+
 mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log("Connected to Database"))
 .catch((err) => console.log(err));
 
-<<<<<<< HEAD
 app.listen(process.env.port, () => {
     console.log("Server is running");
 });
-=======
-
-
-
-app.listen(process.env.port||3000,()=>{
-console.log("Server is Running on port 3000")
-})
->>>>>>> 558cbdebd3822dab92306981a3a40dffaeaaf87d
