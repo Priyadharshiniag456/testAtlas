@@ -3,13 +3,21 @@ import axios from 'axios';
 export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 export const TOKEN_STORAGE_KEY = 'nutrify_jwt_token';
 
+// const api = axios.create({
+//   baseURL: API_BASE_URL,
+//   timeout: 12000,
+//   headers: {
+//     'Content-Type': 'application/json',
+//   },
+// });
+
+// import axios from "axios";
+
 const api = axios.create({
-  baseURL: API_BASE_URL,
-  timeout: 12000,
-  headers: {
-    'Content-Type': 'application/json',
-  },
+    baseURL: "https://nutrifybackend-sf3l.onrender.com"
 });
+
+
 
 api.interceptors.request.use(
   (config) => {
@@ -66,12 +74,12 @@ export function extractErrorMessage(error, fallback = 'Something went wrong. Ple
 }
 
 export async function registerUser(userData) {
-  const response = await api.post('/api/users/register', userData);
+  const response = await api.post("/api/users/register", userData);
   return response.data;
 }
 
 export async function loginUser(credentials) {
-  const response = await api.post('/api/users/login', credentials);
+  const response = await api.post("/api/users/login", credentials);
   return response.data;
 }
 
