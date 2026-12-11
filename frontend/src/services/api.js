@@ -14,7 +14,7 @@ export const TOKEN_STORAGE_KEY = 'nutrify_jwt_token';
 // import axios from "axios";
 
 const api = axios.create({
-    baseURL: "https://nutrify-frontend-krs3.onrender.com/"
+    baseURL: "https://nutrifybackend-sf3l.onrender.com"
 });
 
 
