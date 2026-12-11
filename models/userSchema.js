@@ -8,7 +8,7 @@ let userSchema = mongoose.Schema({
     age:{
         type:Number,
         required:[true,"Age Is Required"],
-        min:[16,"Age Should Be Atleast 16"],
+        min:[16,"Age Should Be Atleast 16"]
     },
     email:{
         type:String,
@@ -22,7 +22,7 @@ let userSchema = mongoose.Schema({
     },
     height:{
         type:Number,
-        required:[true,"Please Give Your Height in Cm"],
+        required:[true,"Please Give Your Height in Cm"]
     
     },
     weight:{
