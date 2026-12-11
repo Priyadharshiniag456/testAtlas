@@ -1,4 +1,4 @@
-const trackModel = require('../models/trackSchema');
+const trackModel = require('../models/trackSchema')
 
 
 const mytrack =  async (req, res) => {

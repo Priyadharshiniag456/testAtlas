@@ -227,8 +227,6 @@ app.post("/addfood",middleware,AuthMiddleware,async(req,res)=>{
 
 // //////////Connecting to database/////////////////
 
-const express = require('express')
-
 require('dotenv').config();
 
 let userSchema = mongoose.Schema({
@@ -255,7 +253,7 @@ let userSchema = mongoose.Schema({
 
 },{timestamps:true})
 
-let userModel = mongoose.model("users",userSchema);
+
 
 app.post("/register",(req,res)=>{
     let body = req.body;

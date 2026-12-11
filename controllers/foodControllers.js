@@ -1,4 +1,4 @@
-const foodModel = require('../models/foodSchema');
+const foodModel = require('../models/foodSchema')
 
 const Foods = async (req,res)=>{
    try{
