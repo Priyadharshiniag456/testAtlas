@@ -4,7 +4,7 @@ require('dotenv').config();
 
 let app = express()
 
-const mongoose = require('mongoose');
+
 let userSchema = mongoose.Schema({
     name:{
         type:String,
