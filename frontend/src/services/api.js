@@ -78,8 +78,8 @@ export async function registerUser(userData) {
   return response.data;
 }
 
-export async function loginUser(credentials) {
-  const response = await api.post(`/api/users/login`, credentials);
+export async function loginUser(data) {
+  const response = await api.post(`/api/users/login`,data);
   return response.data;
 }
 
