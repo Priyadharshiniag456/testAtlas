@@ -52,7 +52,7 @@ export default function LoginPage() {
         return;
       }
 
-      const authenticatedUser = loginWithToken(data.Token);
+      const authenticatedUser = loginWithToken(data.Token, data.user);
       showToast(data.message || 'Welcome back to Nutrify!', 'success');
 
       const redirectTarget = location.state?.from?.pathname;

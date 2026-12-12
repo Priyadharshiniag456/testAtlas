@@ -83,7 +83,7 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('nutrify:unauthorized', handleUnauthorized);
   }, [logout]);
 
-  const loginWithToken = useCallback((jwtToken) => {
+  const loginWithToken = useCallback((jwtToken, extraUser = null) => {
     const payload = decodeJwtPayload(jwtToken);
     if (!payload || !payload.id) {
       throw new Error('Invalid authentication token received from server.');
@@ -96,7 +96,11 @@ export function AuthProvider({ children }) {
       email: payload.email,
       role: payload.role,
       ...cached,
+      ...(extraUser && typeof extraUser === 'object' ? extraUser : {}),
     };
+    if (mergedUser.email && mergedUser.name) {
+      writeProfileCache(mergedUser.email, { name: mergedUser.name });
+    }
     setUser(mergedUser);
     return mergedUser;
   }, []);

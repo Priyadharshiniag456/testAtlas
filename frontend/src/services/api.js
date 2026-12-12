@@ -12,24 +12,19 @@ const api = axios.create({
   },
 });
 
-// Detect whether the target backend uses flat index.js routes (/login, /foods)
-// or modular app.js routes (/api/users/login, /api/foods/food).
-const useFlatRoutes = API_BASE_URL.includes('onrender.com');
-
 async function callWithFallback(method, modularPath, flatPath, data, config = {}) {
-  const primary = useFlatRoutes ? flatPath : modularPath;
-  const secondary = useFlatRoutes ? modularPath : flatPath;
-
   try {
-    return await api.request({ method, url: primary, data, ...config });
+    return await api.request({ method, url: modularPath, data, ...config });
   } catch (err) {
     const status = err.response?.status;
     const body = err.response?.data;
-    const isExpressCannotRoute =
-      status === 404 && typeof body === 'string' && body.includes('Cannot ');
+    const isRouteNotFound =
+      status === 404 &&
+      ((typeof body === 'string' && body.includes('Cannot ')) ||
+        (typeof body?.message === 'string' && body.message.startsWith('Route not found')));
 
-    if (isExpressCannotRoute && secondary !== primary) {
-      return api.request({ method, url: secondary, data, ...config });
+    if (isRouteNotFound && flatPath && flatPath !== modularPath) {
+      return api.request({ method, url: flatPath, data, ...config });
     }
     throw err;
   }
