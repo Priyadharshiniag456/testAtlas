@@ -2,19 +2,22 @@ import { Flame, Plus } from 'lucide-react';
 import FoodImage from './FoodImage';
 import './FoodCard.css';
 
-const CATEGORY_BADGE_MAP = {
-  Fruits: 'badge-plum',
-  'Indian Dishes': 'badge-amber',
-  Grains: 'badge-category',
+const CATEGORY_STYLE_MAP = {
+  Fruits: { badge: 'badge-plum', cardTone: 'food-card-plum' },
+  'Indian Dishes': { badge: 'badge-amber', cardTone: 'food-card-amber' },
+  Grains: { badge: 'badge-category', cardTone: 'food-card-teal' },
 };
 
 export default function FoodCard({ food, onSelect, onQuickAdd }) {
   const isVeg = food.foodType === 'Vegetarian';
-  const catBadgeClass = CATEGORY_BADGE_MAP[food.category] || 'badge-category';
+  const catStyle = CATEGORY_STYLE_MAP[food.category] || {
+    badge: 'badge-category',
+    cardTone: 'food-card-teal',
+  };
 
   return (
     <article
-      className="food-card card card-interactive"
+      className={`food-card ${catStyle.cardTone} card card-interactive`}
       onClick={() => onSelect(food)}
       role="button"
       tabIndex={0}
@@ -33,7 +36,7 @@ export default function FoodCard({ food, onSelect, onQuickAdd }) {
             <span className={`diet-dot ${isVeg ? 'diet-dot-veg' : 'diet-dot-nonveg'}`} />
             {food.foodType}
           </span>
-          <span className={`badge ${catBadgeClass}`}>{food.category}</span>
+          <span className={`badge ${catStyle.badge}`}>{food.category}</span>
         </div>
       </div>
 

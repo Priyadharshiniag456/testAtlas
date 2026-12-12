@@ -114,7 +114,10 @@ export default function AdminAddFoodPage() {
     try {
       const payload = buildPayload();
       const data = await addNewFood(payload);
-      const msg = data?.message || 'Food item added successfully!';
+      const msg =
+        typeof data === 'string' && data.trim()
+          ? data
+          : data?.message || 'Food item added successfully!';
       setSuccessMsg(msg);
       showToast(msg, 'success');
       setForm(INITIAL_FOOD_FORM);

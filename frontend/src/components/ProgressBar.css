@@ -40,13 +40,13 @@
 }
 
 .pbar-fill-primary {
-  background: linear-gradient(90deg, #173f35 0%, #219184 100%);
+  background: linear-gradient(90deg, #1a535c 0%, #14a39a 100%);
 }
 
 .pbar-fill-sage {
-  background: linear-gradient(90deg, #e99a2c 0%, #d5ed8b 100%);
+  background: linear-gradient(90deg, #f59e0b 0%, #ffd166 100%);
 }
 
 .pbar-fill-lime {
-  background: linear-gradient(90deg, #a84874 0%, #e76f51 100%);
+  background: linear-gradient(90deg, #b53d73 0%, #ef6351 100%);
 }

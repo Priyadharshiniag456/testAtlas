@@ -32,9 +32,9 @@
   align-items: center;
   gap: 6px;
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  background: var(--color-secondary-soft);
+  font-weight: 700;
+  color: #b53d73;
+  background: linear-gradient(135deg, rgba(255, 209, 102, 0.35) 0%, rgba(239, 99, 81, 0.16) 100%);
   padding: 4px 12px;
   border-radius: var(--radius-pill);
   margin-bottom: 10px;

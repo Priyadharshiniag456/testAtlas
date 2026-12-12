@@ -14,13 +14,12 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--color-text);
-  background-color: var(--color-bg);
+  background-color: #fff6ec;
   background-image:
-    radial-gradient(at 8% 12%, rgba(213, 237, 139, 0.24) 0px, transparent 42%),
-    radial-gradient(at 92% 16%, rgba(231, 111, 81, 0.1) 0px, transparent 36%),
-    radial-gradient(at 82% 86%, rgba(33, 145, 132, 0.1) 0px, transparent 40%),
-    radial-gradient(rgba(23, 63, 53, 0.045) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+    radial-gradient(at 6% 10%, rgba(255, 183, 138, 0.38) 0px, transparent 42%),
+    radial-gradient(at 92% 14%, rgba(168, 237, 234, 0.42) 0px, transparent 38%),
+    radial-gradient(at 84% 82%, rgba(244, 194, 224, 0.38) 0px, transparent 42%),
+    radial-gradient(at 18% 85%, rgba(255, 225, 148, 0.36) 0px, transparent 40%);
   background-attachment: fixed;
   line-height: 1.6;
   min-height: 100vh;
@@ -72,8 +71,9 @@ button {
 
 /* Cards */
 .card {
-  background: var(--color-surface);
-  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
@@ -82,7 +82,7 @@ button {
 .card-interactive:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(23, 63, 53, 0.22);
+  border-color: rgba(239, 99, 81, 0.25);
 }
 
 /* Buttons */
@@ -114,37 +114,38 @@ button {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #173f35 0%, #245c4d 100%);
+  background: linear-gradient(135deg, #ef6351 0%, #b53d73 100%);
   color: #ffffff;
-  box-shadow: 0 8px 22px rgba(23, 63, 53, 0.22);
+  box-shadow: 0 10px 24px rgba(239, 99, 81, 0.28);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #1f5446 0%, #2a6c5a 100%);
+  background: linear-gradient(135deg, #f27565 0%, #c84b84 100%);
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(23, 63, 53, 0.28);
+  box-shadow: 0 14px 30px rgba(181, 61, 115, 0.34);
 }
 
 .btn-accent {
-  background: linear-gradient(135deg, #d5ed8b 0%, #c0e45e 100%);
-  color: var(--color-primary);
-  box-shadow: var(--shadow-accent);
+  background: linear-gradient(135deg, #ffd166 0%, #ff9f68 100%);
+  color: #1f2430;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.32);
 }
 
 .btn-accent:hover:not(:disabled) {
-  background: linear-gradient(135deg, #ddf29b 0%, #b7de4c 100%);
+  background: linear-gradient(135deg, #ffe08a 0%, #ffb080 100%);
   transform: translateY(-2px);
 }
 
 .btn-secondary {
-  background: var(--color-surface);
+  background: linear-gradient(135deg, #ffffff 0%, #f4f7ff 100%);
   color: var(--color-primary);
-  border-color: var(--border-medium);
+  border-color: rgba(26, 83, 92, 0.22);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--color-bg-alt);
-  border-color: var(--color-primary);
+  background: linear-gradient(135deg, #e8f8f6 0%, #fff0eb 100%);
+  border-color: var(--accent-coral);
+  color: var(--accent-plum);
   transform: translateY(-1px);
 }
 
@@ -154,8 +155,8 @@ button {
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+  background: var(--accent-coral-soft);
+  color: var(--accent-coral);
 }
 
 .btn-sm {
@@ -176,43 +177,43 @@ button {
   padding: 5px 12px;
   border-radius: var(--radius-pill);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.01em;
 }
 
 .badge-veg {
   background: var(--color-success-bg);
   color: var(--color-success);
-  border: 1px solid rgba(31, 111, 78, 0.24);
+  border: 1px solid rgba(21, 128, 89, 0.26);
 }
 
 .badge-nonveg {
   background: var(--accent-coral-soft);
-  color: #b43c20;
-  border: 1px solid rgba(231, 111, 81, 0.28);
+  color: #b83222;
+  border: 1px solid rgba(239, 99, 81, 0.3);
 }
 
 .badge-category {
   background: var(--accent-teal-soft);
-  color: #15665d;
-  border: 1px solid rgba(33, 145, 132, 0.22);
+  color: #0e706a;
+  border: 1px solid rgba(20, 163, 154, 0.24);
 }
 
 .badge-accent {
-  background: var(--color-accent);
-  color: var(--color-primary);
+  background: linear-gradient(135deg, #ffd166 0%, #ff9f68 100%);
+  color: #1f2430;
 }
 
 .badge-amber {
   background: var(--accent-amber-soft);
-  color: #9e5d06;
-  border: 1px solid rgba(233, 154, 44, 0.28);
+  color: #9e5604;
+  border: 1px solid rgba(245, 158, 11, 0.3);
 }
 
 .badge-plum {
   background: var(--accent-plum-soft);
-  color: #842e57;
-  border: 1px solid rgba(168, 72, 116, 0.26);
+  color: #8f2254;
+  border: 1px solid rgba(181, 61, 115, 0.28);
 }
 
 /* Form Controls */
@@ -237,7 +238,7 @@ button {
   padding: 12px 15px;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--border-medium);
-  background: var(--color-surface);
+  background: #ffffff;
   color: var(--color-text);
   font-size: 0.95rem;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
@@ -250,8 +251,8 @@ button {
 
 .form-input:focus,
 .form-select:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(33, 145, 132, 0.14);
+  border-color: var(--accent-indigo);
+  box-shadow: 0 0 0 4px rgba(94, 74, 227, 0.14);
 }
 
 .form-input.has-error,
@@ -279,25 +280,25 @@ button {
 .alert-error {
   background: var(--color-danger-bg);
   color: var(--color-danger);
-  border: 1px solid rgba(192, 50, 33, 0.24);
+  border: 1px solid rgba(200, 50, 50, 0.26);
 }
 
 .alert-warning {
   background: var(--color-warning-bg);
   color: var(--color-warning);
-  border: 1px solid rgba(161, 98, 7, 0.24);
+  border: 1px solid rgba(180, 83, 9, 0.26);
 }
 
 .alert-success {
   background: var(--color-success-bg);
   color: var(--color-success);
-  border: 1px solid rgba(31, 111, 78, 0.24);
+  border: 1px solid rgba(21, 128, 89, 0.26);
 }
 
 .alert-info {
   background: var(--color-info-bg);
   color: var(--color-info);
-  border: 1px solid rgba(28, 107, 130, 0.24);
+  border: 1px solid rgba(29, 111, 165, 0.26);
 }
 
 /* Toast Notifications */
@@ -319,7 +320,7 @@ button {
   gap: 12px;
   padding: 14px 16px;
   border-radius: var(--radius-md);
-  background: var(--color-primary);
+  background: linear-gradient(135deg, #1b264f 0%, #5e4ae3 100%);
   color: #ffffff;
   box-shadow: var(--shadow-lg);
   animation: toastSlideIn 0.28s var(--ease-smooth);
@@ -328,19 +329,19 @@ button {
 }
 
 .toast-item.toast-error {
-  background: #8a2318;
+  background: linear-gradient(135deg, #991b1b 0%, #ef6351 100%);
 }
 
 .toast-item.toast-success {
-  background: linear-gradient(135deg, #173f35 0%, #1f5c4e 100%);
-  border: 1px solid rgba(213, 237, 139, 0.5);
+  background: linear-gradient(135deg, #1a535c 0%, #14a39a 100%);
+  border: 1px solid rgba(255, 209, 102, 0.55);
 }
 
 .toast-close {
   margin-left: auto;
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
   display: grid;
   place-items: center;
   padding: 4px;

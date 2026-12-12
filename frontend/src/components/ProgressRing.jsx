@@ -20,10 +20,10 @@ export default function ProgressRing({
       <svg width={size} height={size} className="progress-ring-svg" role="img" aria-label={`${label}: ${Math.round(value)} of ${max} ${unit}`}>
         <defs>
           <linearGradient id="nutrifyRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#173F35" />
-            <stop offset="45%" stopColor="#219184" />
-            <stop offset="80%" stopColor="#D5ED8B" />
-            <stop offset="100%" stopColor="#E76F51" />
+            <stop offset="0%" stopColor="#EF6351" />
+            <stop offset="35%" stopColor="#F59E0B" />
+            <stop offset="70%" stopColor="#14A39A" />
+            <stop offset="100%" stopColor="#5E4AE3" />
           </linearGradient>
         </defs>
         <circle
